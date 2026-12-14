@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:640px;height:400px;padding:26px 30px}
+h3{font:600 17px/1.3 Inter;margin:8px 0 4px}
+.sub{font:400 12.5px/1.4 Inter;color:var(--text-secondary);margin-bottom:6px}
+svg{display:block;margin-top:4px}
+text{font-family:'JetBrains Mono',monospace;fill:var(--text-secondary);font-size:11px}
+text.v{fill:var(--text-primary);font-weight:700}
+.ax{stroke:var(--line);stroke-width:1}
+</style></head><body><div class="frame"><div class="eyebrow" id="e"></div><h3 id="h"></h3><div class="sub" id="s"></div><svg id="svg" width="580" height="270"></svg></div>
+<script>
+const D=DATA,A="#00a888",B="#338ced",C="#e76624",svg=document.getElementById('svg');
+const n=+location.hash.slice(1)||1;
+const put=(h)=>svg.insertAdjacentHTML('beforeend',h);
+const T=(x,y,t,c="",a="middle")=>put(`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`);
+const W=580,H=270,L=44,R=10,Tp=14,Bt=34;
+const set=(e,h,s)=>{document.getElementById('e').textContent=e;document.getElementById('h').textContent=h;document.getElementById('s').textContent=s};
+if(n==1){
+  set("Fig. 1 · render time per stage","Each stage renders in "+D.stage_ms_median.toFixed(0)+" ms (median)","Median of 30 renders, 1024×1024, eye box "+D.eye_box_px.join("×")+" px; the rest of the image is copied.");
+  const ks=Object.keys(D.stage_ms_per_frame),mx=100,bw=60,gap=(W-L-R-bw*ks.length)/(ks.length-1+1);
+  [0,25,50,75,100].forEach(v=>{const y=H-Bt-(H-Bt-Tp)*v/mx;put(`<line class="ax" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/>`);T(L-6,y+4,v,"","end")});
+  ks.forEach((k,i)=>{const v=D.stage_ms_per_frame[k],h=(H-Bt-Tp)*v/mx,x=L+gap*0.7+i*(bw+gap),y=H-Bt-h;
+    put(`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${A}"/>`);T(x+bw/2,y-6,v.toFixed(0)+" ms","v");T(x+bw/2,H-14,"closure "+k)});
+  T(L,H-0,"");
+}
+if(n==2){
+  set("Fig. 2 · lid coverage","Hidden eye pixels grow every stage; 0 outside the mask","Bars: eye-mask pixels hidden by the lid. Dashed: mask size ("+D.eye_mask_pixels.toLocaleString('en-US')+" px). Outside the mask: "+D.covered_pixels_outside_eye_mask.reduce((a,b)=>a+b,0)+".");
+  const mx=D.eye_mask_pixels,bw=64,gap=(W-L-R-bw*D.stages)/D.stages;
+  const y=v=>H-Bt-(H-Bt-Tp)*v/mx;
+  put(`<line x1="${L}" x2="${W-R}" y1="${y(mx)}" y2="${y(mx)}" stroke="${C}" stroke-dasharray="5 4"/>`);T(L+4,y(mx)-6,"eye mask size","", "start");
+  put(`<line class="ax" x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}"/>`);
+  D.covered_pixels.forEach((v,i)=>{const x=L+gap/2+i*(bw+gap);put(`<rect x="${x}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" rx="5" fill="${B}"/>`);
+    T(x+bw/2,Math.min(y(v)-6,y(0)-6),v.toLocaleString('en-US'),"v");T(x+bw/2,H-14,(i/(D.stages-1)).toFixed(1))});
+}
+if(n==3){
+  const t=D.timing,c=t.curve,fps=t.fps;
+  set("Fig. 3 · one blink","Quick close, short hold, slower open","Parameters: close "+t.close_ms+" ms, hold "+t.hold_ms+" ms, open "+t.open_ms+" ms; at "+fps+" fps that is "+c.length+" frames ("+t.blink_ms_after_frame_rounding+" ms).");
+  const bw=(W-L-R)/c.length;
+  [0,0.5,1].forEach(v=>{const y=H-Bt-(H-Bt-Tp)*v;put(`<line class="ax" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/>`);T(L-6,y+4,v,"","end")});
+  c.forEach((v,i)=>{const h=(H-Bt-Tp)*v,x=L+i*bw+bw*0.15;put(`<rect x="${x}" y="${H-Bt-h}" width="${bw*0.7}" height="${h}" rx="4" fill="${A}"/>`);T(x+bw*0.35,H-Bt-h-6,v.toFixed(2),"v");T(x+bw*0.35,H-14,(i*1000/fps).toFixed(0)+" ms")});
+}
+if(n==4){
+  const t=D.timing,N=t.clip_seconds*t.fps,tr=new Array(N).fill(0);
+  t.blink_starts_frames.forEach(s=>t.curve.forEach((v,i)=>tr[s+i]=v));
+  set("Fig. 4 · a seeded clip","Seed "+t.seed+": "+t.blink_starts_frames.length+" blinks in "+t.clip_seconds+" s","Random gaps of 2.5 to 5 s (CLI default); the same seed always gives the same clip. "+t.fps+" fps.");
+  const bw=(W-L-R)/N;
+  [0,1].forEach(v=>{const y=H-Bt-(H-Bt-Tp-10)*v;put(`<line class="ax" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/>`);T(L-6,y+4,v,"","end")});
+  tr.forEach((v,i)=>{if(v>0)put(`<rect x="${L+i*bw}" y="${H-Bt-(H-Bt-Tp-10)*v}" width="${Math.max(bw,1.5)}" height="${(H-Bt-Tp-10)*v}" fill="${C}"/>`)});
+  for(let s=0;s<=t.clip_seconds;s++){T(L+s*t.fps*bw,H-14,s+" s")}
+  t.blink_starts_frames.forEach(s=>T(L+(s+t.curve.length/2)*bw,Tp+2,"blink @ "+(s/t.fps).toFixed(2)+" s","v"));
+}
+</script></body></html>

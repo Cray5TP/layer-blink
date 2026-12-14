@@ -1,0 +1,17 @@
+[project]
+name = "layer-blink"
+version = "0.1.0"
+description = "Live2D-style eye-blink stages and a seeded blink animation from a character split into layer PNGs"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["numpy", "opencv-python-headless", "Pillow"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+layer-blink = "layer_blink.cli:main"
+
+[tool.setuptools]
+packages = ["layer_blink"]
