@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/blink.gif" alt="랜덤 간격으로 깜박이는 눈 클로즈업" width="62%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 레이어로 나누기 전의 평면 예제 캐릭터, 눈을 뜬 한 장뿐이에요. 오른쪽은 같은 눈을 `layer-blink`가 레이어로 그려 낸 6단계 감기 과정이에요. `python analysis/before_after.py`로 만들었어요.
+
 ## 🤔 왜 만들었나요
 
 한 장짜리 얼굴 그림을 밀거나 눌러서 눈을 감기면 그림이 일그러져요. 캐릭터를 레이어로 나눠 두면 규칙은 간단해요. **아래 눈꺼풀은 그대로 두고, 위 눈꺼풀 선만 내려오고, 흰자와 눈동자는 옮기지 않고 가리기만** 해요. `layer-blink`는 이 규칙대로 눈 감김 단계를 만들어 줘서 Live2D 방식의 그림 교체나 스프라이트 시트에 바로 쓸 수 있어요. 데모 캐릭터는 코드로 그려서, 그림 파일 없이도 똑같이 재현돼요.

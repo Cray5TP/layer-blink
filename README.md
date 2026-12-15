@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/blink.gif" alt="Eye close-up blinking with random gaps" width="62%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: the flat example character with eyes open, the only frame you have before splitting into layers. Right: the same eyes as the six closing stages `layer-blink` renders from the layers. Made with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 Sliding or squashing a flat drawing of a face to close the eyes distorts it. With the character split into layers, the rule is simple: the **lower lid stays put, the upper lid line comes down, and the eye white and iris are only hidden, never moved**. `layer-blink` does exactly that and writes the stages you need for a Live2D-style swap or a sprite sheet. The demo character is drawn in code, so everything here is reproducible without any art files.
