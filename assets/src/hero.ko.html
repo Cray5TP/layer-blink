@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.ko.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:56px 64px;display:grid;grid-template-columns:1fr 600px;gap:48px;align-items:center}
+h1{font:800 60px/1.04 Inter,'Pretendard Variable','Noto Sans KR';letter-spacing:-.035em;margin:20px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--opus));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 20px/1.45 Inter,'Pretendard Variable','Noto Sans KR';color:var(--text-secondary);max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;max-width:520px}
+.stat{padding:26px 28px 22px;position:relative}
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.faces div{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.faces img{display:block;width:100%}
+.faces span{position:absolute;left:10px;bottom:8px;font:600 12px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:#0b0c0e;background:rgba(255,255,255,.85);padding:3px 7px;border-radius:5px}
+.big{font:700 76px/1 'JetBrains Mono','Pretendard Variable','Noto Sans KR';letter-spacing:-.04em;margin:16px 0 4px}
+.big small{font-size:30px;letter-spacing:0;color:var(--text-secondary);font-weight:500}
+.lbl{font:500 17px/1.4 Inter,'Pretendard Variable','Noto Sans KR'}
+.note{font:400 13.5px/1.5 Inter,'Pretendard Variable','Noto Sans KR';color:var(--text-secondary);margin-top:6px}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">layer-blink · python · numpy + OpenCV</div>
+  <h1>레이어 PNG로 만드는<br>자연스러운 <em>눈 깜빡임</em>.</h1>
+  <p class="sub">레이어를 나눈 캐릭터를 넣으면 눈이 감기는 단계, 시드가 정해진 깜빡임 애니메이션, 컨택트 시트가 나와요. 눈 픽셀은 다시 그리지 않아요. 데모 캐릭터는 합성이에요.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--text-primary)"></span>eye_white</span>
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>iris</span>
+    <span class="chip"><span class="dot" style="background:var(--fable)"></span>upper_lid</span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>skin</span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow">1024 × 1024 · 6단계 · Ryzen 9 7950X3D</div>
+  <div class="faces"><div><img src="img/face_open.png"><span>감김 0.0</span></div><div><img src="img/face_closed.png"><span>감김 1.0</span></div></div>
+  <div class="big" id="ms"></div>
+  <div class="lbl">감기는 단계 하나당, 렌더 30번의 중앙값</div>
+  <div class="note" id="note"></div>
+</div>
+</div>
+<script>
+const D=DATA;
+document.getElementById('ms').innerHTML=Math.round(D.stage_ms_median)+'<small> ms</small>';
+document.getElementById('note').innerHTML='6단계 전체에서 눈 영역 밖에서 바뀐 픽셀: <b style="color:#efefef">'+D.changed_pixels_outside_region.reduce((a,b)=>a+b,0)+'</b>. 재현: <span class="mono" style="color:#efefef">python analysis/bench.py</span>';
+</script></body></html>

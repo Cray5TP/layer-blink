@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.ko.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:720px;padding:40px 48px}
+h2{font:700 27px/1.2 Inter,'Pretendard Variable','Noto Sans KR';letter-spacing:-.02em;margin:10px 0 20px}
+h2 em{font-style:normal;color:var(--haiku)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cell{padding:10px 10px 12px}
+.cell img{display:block;width:100%;height:178px;object-fit:cover;border-radius:10px}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding:0 4px}
+.row b{font:700 22px 'JetBrains Mono','Pretendard Variable','Noto Sans KR'}
+.row span{font:500 13px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:var(--text-secondary)}
+.bar{height:5px;border-radius:3px;background:var(--surface-2);margin:8px 4px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--haiku)}
+.foot{position:absolute;left:48px;bottom:22px}
+</style></head><body><div class="frame">
+<div class="eyebrow">합성 예제 캐릭터 · 1024 × 1024 · 눈 클로즈업, 같은 영역</div>
+<h2>6단계: <em>눈꺼풀 선 하나가 내려와요</em>. 눈 픽셀은 가려질 뿐 움직이지 않아요.</h2>
+<div class="grid" id="g"></div>
+<div class="foot">눈꺼풀 가림 = 눈꺼풀이 가린 눈 마스크 픽셀 수. 마스크 크기: <span id="m"></span> px. 측정: <span style="color:#efefef">python analysis/bench.py</span>.</div>
+</div>
+<script>
+const D=DATA,g=document.getElementById('g');
+document.getElementById('m').textContent=D.eye_mask_pixels.toLocaleString('en-US');
+D.covered_pixels.forEach((c,i)=>{
+  const p=100*c/D.eye_mask_pixels;
+  g.insertAdjacentHTML('beforeend',`<div class="card cell"><img src="img/eye${i}.png"><div class="row"><b>${(i/(D.stages-1)).toFixed(1)}</b><span>${c.toLocaleString('en-US')} px 가려짐 · ${p.toFixed(0)}%</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`);
+});
+</script></body></html>

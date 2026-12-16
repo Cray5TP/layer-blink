@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="레이어 PNG로 만드는 자연스러운 눈 깜박임. 1024x1024에서 단계당 77 ms, 실측." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="레이어 PNG로 만드는 자연스러운 눈 깜박임. 1024x1024에서 단계당 77 ms, 실측." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="예시 캐릭터의 눈 감김 6단계와 단계별로 가려진 눈 픽셀 수" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="예시 캐릭터의 눈 감김 6단계와 단계별로 가려진 눈 픽셀 수" width="100%"></p>
 
 <p align="center"><img src="assets/blink.gif" alt="랜덤 간격으로 깜박이는 눈 클로즈업" width="62%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 레이어로 나누기 전의 평면 예제 캐릭터, 눈을 뜬 한 장뿐이에요. 오른쪽은 같은 눈을 `layer-blink`가 레이어로 그려 낸 6단계 감기 과정이에요. `python analysis/before_after.py`로 만들었어요.
 
@@ -84,11 +84,11 @@ track, starts = closure_track(200, fps=25, seed=3)   # 프레임별 감김 값
 아래는 모두 한 PC(AMD Ryzen 9 7950X3D, Python 3.12.8, numpy 2.4.6, OpenCV 5.1.0, Windows 11)에서 2026-12-14에 `python analysis/bench.py`로 잰 값이에요. 원본 숫자는 [`analysis/results.json`](analysis/results.json)에 있어요. 캐릭터는 가상이고 크기는 1024×1024예요.
 
 <table><tr>
-<td width="50%"><img src="assets/fig1.png" alt="그림 1 단계별 렌더 시간"><br><sub><b>그림 1</b> 단계당 68~79 ms, 중앙값 77 ms. 눈 상자(599×308 px)만 다시 그려요.</sub></td>
-<td width="50%"><img src="assets/fig2.png" alt="그림 2 눈꺼풀이 가린 픽셀"><br><sub><b>그림 2</b> 눈 마스크 29,815픽셀 중 0 → 29,811픽셀을 가리고, 마스크 밖은 0이에요.</sub></td>
+<td width="50%"><img src="assets/fig1.ko.png" alt="그림 1 단계별 렌더 시간"><br><sub><b>그림 1</b> 단계당 68~79 ms, 중앙값 77 ms. 눈 상자(599×308 px)만 다시 그려요.</sub></td>
+<td width="50%"><img src="assets/fig2.ko.png" alt="그림 2 눈꺼풀이 가린 픽셀"><br><sub><b>그림 2</b> 눈 마스크 29,815픽셀 중 0 → 29,811픽셀을 가리고, 마스크 밖은 0이에요.</sub></td>
 </tr><tr>
-<td><img src="assets/fig3.png" alt="그림 3 한 번 깜박임"><br><sub><b>그림 3</b> 25fps에서 한 번 깜박임은 6프레임: 감기 2, 감은 상태 1, 뜨기 3.</sub></td>
-<td><img src="assets/fig4.png" alt="그림 4 시드로 만든 클립"><br><sub><b>그림 4</b> 시드 3은 0.84초와 5.56초에 깜박이고, 같은 시드는 똑같이 반복돼요.</sub></td>
+<td><img src="assets/fig3.ko.png" alt="그림 3 한 번 깜박임"><br><sub><b>그림 3</b> 25fps에서 한 번 깜박임은 6프레임: 감기 2, 감은 상태 1, 뜨기 3.</sub></td>
+<td><img src="assets/fig4.ko.png" alt="그림 4 시드로 만든 클립"><br><sub><b>그림 4</b> 시드 3은 0.84초와 5.56초에 깜박이고, 같은 시드는 똑같이 반복돼요.</sub></td>
 </tr></table>
 
 같은 실행의 다른 숫자예요. 리그 만들기 394 ms, 6단계 전체 355 ms(첫 실행은 546 ms였으니 흔들림이 있어요), CLI 전체(시작, 6단계, 모음 그림, 8초 눈 클로즈업 GIF 480 px)는 벽시계로 6.2초이고 그중 GIF 인코딩이 2.5초예요. 깜박임 타이밍(70/30/150 ms)은 사람을 잰 값이 아니라 제가 고른 값이에요.
