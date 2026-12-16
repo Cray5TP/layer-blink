@@ -25,6 +25,27 @@
 
 <p align="center"><img src="assets/blink.gif" alt="Eye close-up blinking with random gaps" width="62%"></p>
 
+## 🙋 New here?
+
+When a character blinks in a game, a chat avatar or a video, someone has to draw the eyes at every stage between open and closed. `layer-blink` does that for you: you give it the character as separate image layers (skin, eye white, iris, upper lid), and it draws the eye closing step by step. It is for people who make avatars, visual novels, VTuber-style characters or short animations and want a natural blink without redrawing by hand. The headline number "0 pixels changed outside the eye region" means the rest of the face stays exactly as you drew it, like a sticker that is only peeled off over the eyes. "77 ms per stage" means one closing picture takes about a twelfth of a second to make.
+
+### 📖 Words used here
+
+- **Layer PNG**: a picture file where one part of the character (for example only the iris) sits on its own, so parts can be moved or hidden separately.
+- **RGBA / alpha**: the colour of each pixel plus how see-through it is. Here the alpha of the eye-white layer tells the tool where the eye is.
+- **Mask**: a shape that says "only work inside here". The eye mask is the eye-shaped area.
+- **Closing stage / closure**: one picture of the eye partly closed. Closure 0 is fully open, 1 is fully closed.
+- **Contact sheet**: one overview image that puts all the stages side by side so you can check them at a glance.
+- **Seed**: a number that fixes the "random" choices. The same seed gives the same blink timing every time.
+- **fps (frames per second)**: how many pictures are shown each second in an animation.
+- **ms (millisecond)**: one thousandth of a second.
+- **Median**: the middle value when you sort all measurements; it is not thrown off by one slow run.
+- **GIF / MP4 / PNG sequence**: three ways to save an animation: a looping picture, a video file, or a folder of numbered pictures.
+- **ffmpeg**: a free program that makes video files; only needed for MP4 output.
+- **Live2D-style swap / sprite sheet**: two common ways games show animation by switching between pre-made pictures.
+- **Smoothstep**: a curve that starts and ends gently, so the lid does not move in a robotic straight line.
+- **Test (pytest)**: a small automatic check that the code still behaves as promised.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -92,6 +113,8 @@ Everything below was run on one PC (AMD Ryzen 9 7950X3D, Python 3.12.8, numpy 2.
 </tr></table>
 
 Other numbers from the same run: building the rig takes 394 ms; all 6 stages together 355 ms (a first run gave 546 ms, so expect noise); the whole CLI run (start-up, 6 stages, sheet, 8 s eye-crop GIF at 480 px) took 6.2 s wall time, of which the GIF encode was 2.5 s. The blink timing (70/30/150 ms) is a choice, not a measurement of people.
+
+**How to read the numbers.** Time per stage: lower is better; under about 100 ms means it feels instant, and the run-to-run noise here is about ±10 ms, so differences of a few ms mean nothing. Pixels changed outside the eye region: the good value is exactly 0; any larger number would mean the face is being smeared. Hidden eye-mask pixels (Fig. 2): should rise smoothly from 0 to nearly all of them (29,811 of 29,815); a jump or a value that stays low would mean the eye does not fully close.
 
 ## ⚙️ How it works
 
